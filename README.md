@@ -49,6 +49,28 @@ python gpt.py
 
 After training, the script writes generated text to `more.txt` using write mode (`'w'`), so previous content is replaced.
 
+## Save and Reuse Trained Model
+
+Training now saves a checkpoint file (`gpt_checkpoint.pt`) automatically at the end.
+
+Resume training from saved checkpoint:
+
+```powershell
+python gpt.py --resume
+```
+
+Generate text from saved checkpoint without retraining:
+
+```powershell
+python gpt.py --generate-only
+```
+
+Use a custom checkpoint/output path if needed:
+
+```powershell
+python gpt.py --checkpoint my_model.pt --output my_output.txt
+```
+
 ## License
 
 GNU General Public License v3.0. See `LICENSE`.
