@@ -263,7 +263,7 @@ def main():
 
     model = GPTLanguageModel().to(device)
     print(sum(p.numel() for p in model.parameters()) / 1e6, 'M parameters')
-    print(device)
+    print('Device = ', device)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
     start_iter = 0
@@ -273,7 +273,13 @@ def main():
             raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}")
         start_iter = load_checkpoint(str(checkpoint_path), model, optimizer)
     elif checkpoint_path.is_file():
-        print(f"Checkpoint exists at {checkpoint_path}. Use --resume to continue training from it.")
+        answer = input(
+            f"Checkpoint exists at {checkpoint_path}. Start fresh and overwrite it later? [y/N]: "
+        ).strip().lower()
+        if answer != 'y':
+            print("Stopped. Use --resume to continue training or --generate-only to reuse the checkpoint.")
+            return
+        print("Starting fresh. Existing checkpoint will be overwritten after training saves again.")
 
     if not args.generate_only:
         if start_iter >= max_iters:
